@@ -8,3 +8,16 @@ on fs
 
 on late-fs
     mount_all /vendor/etc/fstab.rpi5 --late
+
+on init && property:ro.boot.enable_console=1
+    start console_root
+
+service console_root /system/bin/sh
+    class core
+    console
+    disabled
+    user root
+    group shell log readproc
+    seclabel u:r:shell:s0
+    setenv HOSTNAME console
+    shutdown critical
